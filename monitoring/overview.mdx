@@ -27,13 +27,13 @@ Uptime checks and Laravel error tracking work without it.
     Every request, newest first, filtered by status (1/2/3xx, 4xx, 5xx), **Slow** (above the slow limit), or **Threats**, and searchable by path or exact IP. Successful static files (js, css, images) are left out.
   </Tab>
   <Tab title="Issues">
-    `ERROR` and worse from the Laravel log, grouped by exception class and the file and line that threw it, with the stack trace, count, and first and last seen. **Resolve** an issue and it reopens (and alerts) if it happens again; **Ignore** keeps counting without alerts.
+    `ERROR` and worse from the Laravel log, grouped by exception class and the file and line that threw it, with the stack trace, count, and first and last seen. **Resolve** an issue and it reopens (and alerts) if it happens again; **Ignore** keeps counting without alerts. Select issues and click [**Fix with AI**](/monitoring/error-tracking#fix-with-ai) to send them to the AI chat.
   </Tab>
   <Tab title="Heartbeats">
     Ping URLs for cron jobs. See [Heartbeats](/monitoring/heartbeats).
   </Tab>
   <Tab title="Security">
-    Requests flagged by the attack detector, by type and over time, the most suspicious IPs with a **Block** button, and the blocked list.
+    Requests flagged by the attack detector, by type and over time, the most suspicious IPs with a **Block** button, [automatic blocking](#block-suspicious-ips-automatically), and the blocked list.
   </Tab>
 </Tabs>
 
@@ -55,4 +55,19 @@ Each request is checked for:
 | Scanner probes | `/.env`, `/.git/`, `wp-login.php`, `phpmyadmin`, `vendor/phpunit` |
 | Attack tools | sqlmap, nikto, nuclei, wpscan, gobuster, … |
 
-Each match gets a risk level (critical, high, medium). Nothing is blocked automatically: block an IP from the Security view, or turn on the **Attack detected** Telegram alert.
+Each match gets a risk level (critical, high, medium). Block an IP from the Security view, turn on the **Attack detected** Telegram alert, or let the panel block by itself.
+
+## Block suspicious IPs automatically
+
+Off by default. Website → **Monitoring** → **Security** → **Block automatically**: choose after how many suspicious requests (3, 5, 10, or 25 in the last 7 days) an IP is blocked. **Use on every website** sets the same choice everywhere. The panel checks every minute, nginx answers a blocked IP with 403, and one Telegram message per website lists the IPs with their country, requests, and type.
+
+Never blocked by itself: this server, private networks, Cloudflare, people signed in to the panel, and any IP you unblock. Scanner probes count only when the site answers them with an error, so visitors of a real `wp-login.php` are safe.
+
+### AbuseIPDB
+
+[AbuseIPDB](https://www.abuseipdb.com) is a shared blacklist of IPs reported for attacks. Paste a free API key in **Settings → General → AbuseIPDB**. Then:
+
+- **Security** shows each suspicious IP's score, or a **Check** button.
+- Websites that block automatically block an IP with a score of 75% or more at its first suspicious request.
+
+Only IPs that sent suspicious requests are looked up, each at most once a day (the free plan allows 1,000 checks a day). When the limit is reached, blocking by the number of requests goes on. Nothing is reported to AbuseIPDB.

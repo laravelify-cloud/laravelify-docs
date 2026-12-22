@@ -53,6 +53,12 @@ The **Performance**, **Logs** and **Releases** pages fill when an app sends more
 - **Logs**: add `enableLogs: true` to `Sentry.init`, then `Sentry.logger.info('…')`.
 - **Releases**: set `release` in `Sentry.init`, or `SENTRY_RELEASE` in the Environment tab (Node and Laravel read it).
 
+## Fix with AI
+
+On the sidebar's **Monitoring → Issues** page, or a website's own issues, tick up to 10 issues (from different websites too), pick the **Model** and **Effort**, and click **Fix with AI**. The AI chat opens with the issues and their latest stack traces attached and the request written: read it and send. An open issue has its own **Fix with AI** button.
+
+Effort is Claude's setting; Cursor and Copilot do not have it here. Each answer in the chat shows the model and effort it used. The agent must be installed and signed in on the **AI chat** page.
+
 ## Turn it off
 
 GlitchTip tab → **Turn off error tracking** (type `glitchtip` to confirm). GlitchTip and its database are removed, and each website's key leaves its `.env` (from its next deploy). The SDK stays in the code and sends nothing without a key. PostgreSQL stays installed.
