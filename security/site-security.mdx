@@ -20,9 +20,9 @@ Website → **Security** → **Basic auth** → **Require a password** asks visi
 | Way | What visitors type | Good for |
 | --- | --- | --- |
 | **Username and password** | A username and password you set | Sharing a staging site with a client or a team |
-| **Authenticator code (2FA)** | The 6-digit code from your authenticator app, in the username **or** the password field | Sites only you open: no password to share or leak |
+| **Authenticator code (2FA)** | The 6-digit code from your authenticator app, in the username **or** the password field | Sites for you and people you gave the website to: no password to share or leak |
 
-With the **authenticator code**, a correct code lets that browser in for **24 hours**, from the same IP address, for that website only. The browser asks again after a day, or after it is closed completely. Wrong codes count like the panel's own prompt: after 5 wrong tries the IP waits 15 minutes. It is the same code as for the panel (your admin's authenticator), and nginx asks the panel to check it before every page.
+With the **authenticator code**, a correct code lets that browser in for **24 hours**, from the same IP address, for that website only. The browser asks again after a day, or after it is closed completely. Wrong codes count like the panel's own prompt: after 5 wrong tries the IP waits 15 minutes. It is the same code as for the panel: yours, or that of anyone you [gave the website to](/security/users). For each page, nginx asks the panel to check it.
 
 Add paths that stay open (one per line, prefix match), for example APIs and webhooks that servers call without a browser. They work in both ways:
 

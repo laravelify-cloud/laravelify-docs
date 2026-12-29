@@ -50,6 +50,7 @@ For each of them, choose what the box asks for:
 | **Username and password** | A username and password you set on the page. |
 | **Password + code** | The username, then the password with your 6-digit code typed right after it (`mypassword123456`). |
 
+- **Whose code:** for the panel, everyone uses the code of their own authenticator app, also people you [invited](/security/users). phpMyAdmin takes the codes of accounts with full permission.
 - **Allowed IPs** never see the box. One IP or range per line (`203.0.113.7`, `198.51.100.0/24`, IPv6 too). **Add my IP** adds the one you use now. Behind the Cloudflare tunnel the real visitor IP is used.
 - After a right answer the browser stays signed in for 1 to 72 hours (you choose).
 - Five wrong answers block that IP for 15 minutes.
