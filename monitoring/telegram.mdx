@@ -42,13 +42,14 @@ Messages follow Coolify's style: a headline, a short summary, and buttons such a
 
 **Settings → Telegram bot → More chats** sends messages to other chats too, next to the main one. Add the bot to the group, press **Add chat**, and choose:
 
+- **Bot:** the main bot, or **Another bot** with its own token from @BotFather. The token is saved encrypted.
 - **Websites:** all websites and the server, or only some groups and websites. A chosen group includes websites added to it later.
 - **Messages:** which events this chat gets.
 
 A chat for the group `berberim.az` gets only the messages of its websites. Server messages (disk, patches) go only to chats with all websites. If a chat cannot be reached, the error shows next to it and the other chats still get their messages.
 
 <Note>
-  More chats need your own bot. The Laravelify Cloud bot writes only to the Telegram linked to your Cloud account.
+  The Laravelify Cloud bot writes only to the Telegram linked to your Cloud account, so on Cloud installs give each added chat another bot. A chat with its own bot also works while the main bot is off.
 </Note>
 
 ## Your own Telegram
