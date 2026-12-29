@@ -38,6 +38,23 @@ Turn each one on or off. In a forum group, each event can post to its own **topi
 
 Messages follow Coolify's style: a headline, a short summary, and buttons such as **Deployment logs**, **Open website**, or **Open monitoring**.
 
+## More chats for chosen websites
+
+**Settings → Telegram bot → More chats** sends messages to other chats too, next to the main one. Add the bot to the group, press **Add chat**, and choose:
+
+- **Websites:** all websites and the server, or only some groups and websites. A chosen group includes websites added to it later.
+- **Messages:** which events this chat gets.
+
+A chat for the group `berberim.az` gets only the messages of its websites. Server messages (disk, patches) go only to chats with all websites. If a chat cannot be reached, the error shows next to it and the other chats still get their messages.
+
+<Note>
+  More chats need your own bot. The Laravelify Cloud bot writes only to the Telegram linked to your Cloud account.
+</Note>
+
+## Your own Telegram
+
+Everyone with an account can add their own Telegram ID under the menu with their name → **My account**. They get messages only for websites and sections they can see.
+
 ## Avoiding noise
 
 - A site is reported down only after **two** failed checks in a row, so a restart during a deploy stays quiet.

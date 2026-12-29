@@ -1,0 +1,48 @@
+---
+title: "Users and invites"
+description: "Give someone chosen groups, websites, and sections with a one-time registration link."
+---
+
+## Give access
+
+<Steps>
+  <Step title="Open the form">
+    **Security → Users and invites → Give access**. Type who it is for. With an email, only that email can register.
+  </Step>
+  <Step title="Choose the role">
+    **Read only**, **Read and write**, or **Full permission** (every website, the server, and all settings). Only the owner can give full permission.
+  </Step>
+  <Step title="Choose the websites">
+    All websites, or some groups and websites. A group includes websites added to it later, and a website can have its own level inside its group.
+  </Step>
+  <Step title="Choose the sections">
+    Set each website section to **Off**, **Read**, or **Read and write**. Changing something needs Read and write for both the section and the website.
+  </Step>
+  <Step title="Send the link">
+    Press **Create registration link** and send it. It works once, for 1, 7, or 30 days. The person registers, sets up two-factor, and sees only what you chose.
+  </Step>
+</Steps>
+
+<Warning>
+  Send the link only to the person it is for: whoever registers with it first gets the access.
+</Warning>
+
+## Sections that are off at first
+
+Environment, Runtime, Nginx, Processes, Terminal, Files, Database, VS Code, and Danger zone can expose passwords or run commands on the server. They stay off until you turn them on, so give them only to people you trust.
+
+## What stays with you
+
+- The panel's settings, sources, plugins, backups, and server pages.
+- A website's Git repository, GitHub App, and Cloudflare tunnel.
+- The terminal of a website that shares a Linux user with others, because it could reach their files. Move the website to [its own user](/security/privilege-separation) first.
+
+Accounts with full permission can use all of these.
+
+## Change or remove access
+
+Edit or remove a person on the same page. A change applies right away, also to pages they have open. A link nobody has used yet can be deleted under **Open links**. The owner cannot be removed.
+
+## My account
+
+Everyone opens **My account** from the menu under their name to change their name and email, and to get messages in [their own Telegram](/monitoring/telegram#your-own-telegram). Password and two-factor are under **Security**.

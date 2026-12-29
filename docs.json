@@ -125,6 +125,7 @@
         "group": "Security",
         "pages": [
           "security/authentication",
+          "security/users",
           "security/site-security",
           "security/privilege-separation"
         ]

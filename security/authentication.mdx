@@ -1,11 +1,11 @@
 ---
 title: "Sign-in and two-factor"
-description: "One admin account, an authenticator app, and secrets behind your code."
+description: "The owner account, an authenticator app, and secrets behind your code."
 ---
 
-## One admin
+## The owner account
 
-Laravelify has a single admin account. The first visit to the panel goes to `/setup`, which needs the token from the installer's setup link; after that account exists, there is no registration page.
+The first account owns the panel. The first visit to the panel goes to `/setup`, which needs the token from the installer's setup link; after that account exists, there is no open registration. Other people join only with a [registration link](/security/users) from the owner.
 
 Logging in is rate limited: five wrong answers (password or authenticator code) for one account from one IP, or twenty from one IP, pause logins for five minutes. The password and the code are both checked before a session starts.
 
@@ -69,4 +69,4 @@ cd /opt/laravelify
 sudo -u laravelify php artisan tinker --execute 'App\Models\User::first()->forceFill(["two_factor_secret" => null, "two_factor_confirmed_at" => null])->save();'
 ```
 
-The next sign-in asks you to set up two-factor again.
+The next sign-in asks you to set up two-factor again. This resets the first account, the owner. For someone else, replace `User::first()` with `User::firstWhere("email", "friend@example.com")`.
